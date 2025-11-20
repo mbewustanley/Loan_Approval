@@ -20,11 +20,11 @@ precision = precision_score(y_test, DTC_pred)
 recall = recall_score(y_test, DTC_pred)
 
 
-DVC_metrics_dict={
+DTC_metrics_dict={
     'accuracy':accuracy,
     'precision':precision,
     'recall':recall
 }
 
-with open('DVC_metrics.json', 'w') as file:
-    json.dump(DVC_metrics_dict, file, indent=4)
+with open('DTC_metrics.json', 'w') as file:
+    json.dump(DTC_metrics_dict, file, indent=4)
