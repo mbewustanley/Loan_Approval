@@ -9,10 +9,10 @@ stages:
 
 
   Data_info:
-    cmd: python Pipeline/Data_info.py
+    cmd: python Pipeline/Data_Info.py
     deps: 
       - data/load_data
-      - Pipeline/Data_info_data.py
+      - Pipeline/Data_Info.py
     outs:
       - data/info_data
 
@@ -22,7 +22,7 @@ stages:
     cmd: python Pipeline/Data_Cleaning.py
     deps: 
       - data/info_data
-      - Pipeline/Data_Cleaning_data.py
+      - Pipeline/Data_Cleaning.py
     outs:
       - data/cleaned_data
 
@@ -72,43 +72,43 @@ stages:
 
 
   SVM evaluation:
-    cmd: python Pipeline/Models_evaluation/svm_eval.py
+    cmd: python Pipeline/Model_evaluation/svm_eval.py
     deps: 
       - data/split_data
       - svm_model.pkl
-      - Pipeline/Models_evaluation/svm_eval.py
+      - Pipeline/Model_evaluation/svm_eval.py
     outs:
       - SVM_metrics.json
 
 
   LR evaluation:
-    cmd: python Pipeline/Models_evaluation/lr_eval.py
+    cmd: python Pipeline/Model_evaluation/lr_eval.py
     deps: 
       - data/split_data
       - lr_model.pkl
-      - Pipeline/Models_evaluation/lr_eval.py
+      - Pipeline/Model_evaluation/lr_eval.py
     outs:
       - LR_metrics.json
 
 
 
   DTC evaluation:
-    cmd: python Pipeline/Models_evaluation/dtc_eval.py
+    cmd: python Pipeline/Model_evaluation/dtc_eval.py
     deps: 
       - data/split_data
       - dtc_model.pkl
-      - Pipeline/Models_evaluation/dtc_eval.py
+      - Pipeline/Model_evaluation/dtc_eval.py
     outs:
       - DTC_metrics.json
 
 
 
   KNN evaluation:
-    cmd: python Pipeline/Models_evaluation/knn_eval.py
+    cmd: python Pipeline/Model_evaluation/knn_eval.py
     deps: 
       - data/split_data
       - knn_model.pkl
-      - Pipeline/Models_evaluation/knn_eval.py
+      - Pipeline/Model_evaluation/knn_eval.py
     outs:
       - KNN_metrics.json
 

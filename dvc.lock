@@ -1,0 +1,221 @@
+schema: '2.0'
+stages:
+  Load_data:
+    cmd: python Pipeline/Load_data.py
+    deps:
+    - path: Pipeline/Load_data.py
+      hash: md5
+      md5: a2a9df212f78158b399f64b4efd4f76f
+      size: 653
+    outs:
+    - path: data/load_data
+      hash: md5
+      md5: f7dc741bdaf3e0aea53699941d11cf8b.dir
+      size: 404573
+      nfiles: 1
+  Data_info:
+    cmd: python Pipeline/Data_Info.py
+    deps:
+    - path: Pipeline/Data_Info.py
+      hash: md5
+      md5: c50831a3c7be0405f5b6223960dcf4ae
+      size: 381
+    - path: data/load_data
+      hash: md5
+      md5: f7dc741bdaf3e0aea53699941d11cf8b.dir
+      size: 404573
+      nfiles: 1
+    outs:
+    - path: data/info_data
+      hash: md5
+      md5: 090be3c343bdaeb49a44dcb4f88f7365.dir
+      size: 424819
+      nfiles: 1
+  Data_Cleaning:
+    cmd: python Pipeline/Data_Cleaning.py
+    deps:
+    - path: Pipeline/Data_Cleaning.py
+      hash: md5
+      md5: 41ca0eecf62938430b616994aade7e65
+      size: 1086
+    - path: data/info_data
+      hash: md5
+      md5: 090be3c343bdaeb49a44dcb4f88f7365.dir
+      size: 424819
+      nfiles: 1
+    outs:
+    - path: data/cleaned_data
+      hash: md5
+      md5: dc841444f9830d2b42270ef54b128fb0.dir
+      size: 357563
+      nfiles: 1
+  Data_Splitting:
+    cmd: python Pipeline/split_data.py
+    deps:
+    - path: Pipeline/split_data.py
+      hash: md5
+      md5: 01b6ef822366e079f7566002cb21d311
+      size: 626
+    - path: data/cleaned_data
+      hash: md5
+      md5: dc841444f9830d2b42270ef54b128fb0.dir
+      size: 357563
+      nfiles: 1
+    outs:
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+  SVM training:
+    cmd: python Pipeline/Models/SVM.py
+    deps:
+    - path: Pipeline/Models/SVM.py
+      hash: md5
+      md5: f1da4bc1f63786db22ced9b0033d5130
+      size: 373
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+    outs:
+    - path: svm_model.pkl
+      hash: md5
+      md5: 4a8456464a8c56ae1bdb0262746a1d04
+      size: 406703
+  LR training:
+    cmd: python Pipeline/Models/Logistic_regression.py
+    deps:
+    - path: Pipeline/Models/Logistic_regression.py
+      hash: md5
+      md5: f48fd62e0fc74633d100752579852e7e
+      size: 396
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+    outs:
+    - path: lr_model.pkl
+      hash: md5
+      md5: 225a2d1829ed80c92646ea4d3ada52ee
+      size: 1195
+  DTC training:
+    cmd: python Pipeline/Models/Decision_tree.py
+    deps:
+    - path: Pipeline/Models/Decision_tree.py
+      hash: md5
+      md5: 85656676c3aef7256b12d4fec5e886ed
+      size: 429
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+    outs:
+    - path: dtc_model.pkl
+      hash: md5
+      md5: e4644adc2d61d9d80b9f788fbae61b7f
+      size: 9222
+  KNN training:
+    cmd: python Pipeline/Models/KNN.py
+    deps:
+    - path: Pipeline/Models/KNN.py
+      hash: md5
+      md5: ff25e899572367e4f1a388e1b4f5f236
+      size: 400
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+    outs:
+    - path: knn_model.pkl
+      hash: md5
+      md5: 88aac980696a9e06d40ec0f0d0272d18
+      size: 465434
+  SVM evaluation:
+    cmd: python Pipeline/Model_evaluation/svm_eval.py
+    deps:
+    - path: Pipeline/Model_evaluation/svm_eval.py
+      hash: md5
+      md5: 3b2f81b32dd3aefbb1979cdaf35f3183
+      size: 770
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+    - path: svm_model.pkl
+      hash: md5
+      md5: 4a8456464a8c56ae1bdb0262746a1d04
+      size: 406703
+    outs:
+    - path: SVM_metrics.json
+      hash: md5
+      md5: 5550d03fd4d1fc075e2b57b28c8c90ff
+      size: 83
+  LR evaluation:
+    cmd: python Pipeline/Model_evaluation/lr_eval.py
+    deps:
+    - path: Pipeline/Model_evaluation/lr_eval.py
+      hash: md5
+      md5: 18833bb61719bc74a75fa197fc862f50
+      size: 756
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+    - path: lr_model.pkl
+      hash: md5
+      md5: 225a2d1829ed80c92646ea4d3ada52ee
+      size: 1195
+    outs:
+    - path: LR_metrics.json
+      hash: md5
+      md5: 83127c71c9b9fed7abf51acfafca1b72
+      size: 113
+  DTC evaluation:
+    cmd: python Pipeline/Model_evaluation/dtc_eval.py
+    deps:
+    - path: Pipeline/Model_evaluation/dtc_eval.py
+      hash: md5
+      md5: c0816a408a0e950bf074562388710e88
+      size: 766
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+    - path: dtc_model.pkl
+      hash: md5
+      md5: e4644adc2d61d9d80b9f788fbae61b7f
+      size: 9222
+    outs:
+    - path: DTC_metrics.json
+      hash: md5
+      md5: c0996b7daf40254b638fb84051684d01
+      size: 113
+  KNN evaluation:
+    cmd: python Pipeline/Model_evaluation/knn_eval.py
+    deps:
+    - path: Pipeline/Model_evaluation/knn_eval.py
+      hash: md5
+      md5: 6e401ad497b3d8564f27c5d398c530b1
+      size: 766
+    - path: data/split_data
+      hash: md5
+      md5: a23821a5a10bcfde2e0e924abe13b1de.dir
+      size: 402552
+      nfiles: 4
+    - path: knn_model.pkl
+      hash: md5
+      md5: 88aac980696a9e06d40ec0f0d0272d18
+      size: 465434
+    outs:
+    - path: KNN_metrics.json
+      hash: md5
+      md5: 5f2deaa6fea1a77953de42338ae3cabd
+      size: 114
