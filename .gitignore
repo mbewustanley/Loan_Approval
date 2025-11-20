@@ -1,0 +1,8 @@
+/svm_model.pkl
+/lr_model.pkl
+/dtc_model.pkl
+/knn_model.pkl
+/SVM_metrics.json
+/LR_metrics.json
+/DTC_metrics.json
+/KNN_metrics.json

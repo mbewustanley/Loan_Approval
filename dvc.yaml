@@ -1,0 +1,115 @@
+stages:
+  Load_data:
+    cmd: python Pipeline/Load_data.py
+    deps: 
+      - Pipeline/Load_data.py
+    outs:
+      - data/load_data
+
+
+
+  Data_info:
+    cmd: python Pipeline/Data_Info.py
+    deps: 
+      - data/load_data
+      - Pipeline/Data_Info.py
+    outs:
+      - data/info_data
+
+
+
+  Data_Cleaning:
+    cmd: python Pipeline/Data_Cleaning.py
+    deps: 
+      - data/info_data
+      - Pipeline/Data_Cleaning.py
+    outs:
+      - data/cleaned_data
+
+
+  Data_Splitting:
+    cmd: python Pipeline/split_data.py
+    deps: 
+      - data/cleaned_data
+      - Pipeline/split_data.py
+    outs:
+      - data/split_data
+
+
+  SVM training:
+    cmd: python Pipeline/Models/SVM.py
+    deps: 
+      - data/split_data
+      - Pipeline/Models/SVM.py
+    outs:
+      - svm_model.pkl
+        
+  LR training:
+    cmd: python Pipeline/Models/Logistic_regression.py
+    deps: 
+      - data/split_data
+      - Pipeline/Models/Logistic_regression.py
+    outs:
+      - lr_model.pkl
+
+
+  DTC training:
+    cmd: python Pipeline/Models/Decision_tree.py
+    deps: 
+      - data/split_data
+      - Pipeline/Models/Decision_tree.py
+    outs:
+      - dtc_model.pkl
+
+
+  KNN training:
+    cmd: python Pipeline/Models/KNN.py
+    deps: 
+      - data/split_data
+      - Pipeline/Models/KNN.py
+    outs:
+      - knn_model.pkl
+
+
+  SVM evaluation:
+    cmd: python Pipeline/Model_evaluation/svm_eval.py
+    deps: 
+      - data/split_data
+      - svm_model.pkl
+      - Pipeline/Model_evaluation/svm_eval.py
+    outs:
+      - SVM_metrics.json
+
+
+  LR evaluation:
+    cmd: python Pipeline/Model_evaluation/lr_eval.py
+    deps: 
+      - data/split_data
+      - lr_model.pkl
+      - Pipeline/Model_evaluation/lr_eval.py
+    outs:
+      - LR_metrics.json
+
+
+
+  DTC evaluation:
+    cmd: python Pipeline/Model_evaluation/dtc_eval.py
+    deps: 
+      - data/split_data
+      - dtc_model.pkl
+      - Pipeline/Model_evaluation/dtc_eval.py
+    outs:
+      - DTC_metrics.json
+
+
+
+  KNN evaluation:
+    cmd: python Pipeline/Model_evaluation/knn_eval.py
+    deps: 
+      - data/split_data
+      - knn_model.pkl
+      - Pipeline/Model_evaluation/knn_eval.py
+    outs:
+      - KNN_metrics.json
+
+      
